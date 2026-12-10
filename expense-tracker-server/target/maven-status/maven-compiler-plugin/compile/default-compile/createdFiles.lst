@@ -1,0 +1,12 @@
+com\expensetracker\server\service\CategoryService.class
+com\expensetracker\server\config\GlobalExceptionHandler.class
+com\expensetracker\server\ExpenseTrackerServerApplication.class
+com\expensetracker\server\config\CorsConfig.class
+com\expensetracker\server\controller\CategoryController.class
+com\expensetracker\server\model\Category.class
+com\expensetracker\server\repository\CategoryRepository.class
+com\expensetracker\server\model\Expense.class
+com\expensetracker\server\repository\ExpenseRepository.class
+com\expensetracker\server\service\ExpenseService.class
+com\expensetracker\server\config\CorsConfig$1.class
+com\expensetracker\server\controller\ExpenseController.class

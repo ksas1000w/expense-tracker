@@ -16,17 +16,17 @@ public class Expense {
     private Long id;
 
     // Fix: no validation; negative/absent amounts reached the DB layer as 500
-    @NotNull(message = "amount is required")
-    @DecimalMin(value = "0.00", message = "amount must be non-negative")
-    @Digits(integer = 10, fraction = 2, message = "amount must have at most 2 decimal places")
+    @NotNull(message = "укажите сумму")
+    @DecimalMin(value = "0.00", message = "сумма должна быть неотрицательной")
+    @Digits(integer = 10, fraction = 2, message = "сумма должна содержать не более 2 знаков после запятой")
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
 
-    @Size(max = 1000, message = "description must be at most 1000 characters")
+    @Size(max = 1000, message = "описание должно быть не длиннее 1000 символов")
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @NotNull(message = "expenseDate is required")
+    @NotNull(message = "укажите дату расхода")
     @Column(name = "expense_date", nullable = false)
     private LocalDate expenseDate;
 

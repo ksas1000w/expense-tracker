@@ -8,12 +8,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class CorsConfig {
-    /**
-     * Fix: the original mapping allowed only http://localhost:8080 - i.e. the server
-     * itself. The JavaFX client does not send an Origin header at all (so it was
-     * unaffected), while any browser tooling on other ports was blocked.
-     * Allowed origins are now configurable via the CORS_ORIGINS env variable.
-     */
     @Value("${app.cors.origins:http://localhost:3000,http://localhost:5500,http://127.0.0.1:5500}")
     private String corsOrigins;
 

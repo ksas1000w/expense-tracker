@@ -38,7 +38,7 @@ public class ExpenseService {
         if (e.getCategory() != null && e.getCategory().getId() != null) {
             Category managed = categories.findById(e.getCategory().getId())
                     .orElseThrow(() -> new IllegalArgumentException(
-                            "Unknown category id: " + e.getCategory().getId()));
+                            "Неизвестная категория (id=" + e.getCategory().getId() + ")"));
             e.setCategory(managed);
         }
         return repo.save(e);

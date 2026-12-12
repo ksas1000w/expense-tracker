@@ -1,15 +1,25 @@
 package com.expensetracker.server.controller;
 
-import com.expensetracker.server.model.Expense;
-import com.expensetracker.server.service.ExpenseService;
-import jakarta.validation.Valid;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.expensetracker.server.model.Expense;
+import com.expensetracker.server.service.ExpenseService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -30,13 +40,11 @@ public class ExpenseController {
     @PostMapping
     public ResponseEntity<Expense> create(@Valid @RequestBody Expense e) {
         Expense saved = service.save(e);
-        // Fix: 201 Created + Location instead of 200
         return ResponseEntity
                 .created(URI.create("/api/expenses/" + saved.getId()))
                 .body(saved);
     }
 
-    // Fix: PUT endpoint was missing; the client could create and delete but never edit
     @PutMapping("/{id}")
     public ResponseEntity<Expense> update(@PathVariable("id") Long id, @Valid @RequestBody Expense incoming) {
         return service.findById(id)
@@ -53,7 +61,6 @@ public class ExpenseController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
-        // Fix: 404 for a missing id (was 500 EmptyResultDataAccessException), 204 on success
         return service.delete(id)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();

@@ -44,15 +44,9 @@
                     <version>3.13.0</version>
                     <configuration>
                         <release>${java.version}</release>
-                        <!-- Fix: without -parameters, @PathVariable/@RequestParam without an
-                             explicit name fail at runtime (Spring 6.1+ needs parameter names;
-                             spring-boot-starter-parent normally enables this). -->
                         <parameters>true</parameters>
                     </configuration>
                 </plugin>
-                <!-- Fix: pin the plugin version. Without spring-boot-starter-parent it
-                     resolved to the latest release (4.2.0), which does not match
-                     spring-boot 3.5.x used by the project. -->
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>

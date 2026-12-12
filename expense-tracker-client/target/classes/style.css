@@ -41,3 +41,35 @@
     -fx-border-color: #c8cdd4;
 }
 .label { -fx-text-fill: #21252b; }
+
+/* Кнопки-фильтры по категориям */
+.cat-chip {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8cdd4;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 3 10 3 6;
+    -fx-text-fill: #21252b;
+}
+.cat-chip:hover {
+    -fx-border-color: #4CAF50;
+    -fx-background-color: #f2fbf2;
+}
+.cat-chip:selected {
+    -fx-background-color: #4CAF50;
+    -fx-border-color: #43A047;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.hint {
+    -fx-text-fill: #8a919c;
+    -fx-font-size: 11px;
+}
+
+/* Строка «Осталось: …» под таблицей */
+.remainder {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.remainder.ok { -fx-text-fill: #2E7D32; }
+.remainder.over { -fx-text-fill: #C62828; }

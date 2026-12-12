@@ -13,13 +13,13 @@ public class Category {
     private Long id;
 
     // Fix: no validation before; empty/duplicate names went straight to the DB
-    @NotBlank(message = "name must not be blank")
-    @Size(max = 100, message = "name must be at most 100 characters")
+    @NotBlank(message = "укажите название категории (поле не должно быть пустым)")
+    @Size(max = 100, message = "название категории должно быть не длиннее 100 символов")
     @Column(nullable = false, unique = true, length = 100)
     private String name;
 
     // Fix: color was not constrained; #RGB / #RRGGBB is the expected UI format
-    @Pattern(regexp = "^#[0-9a-fA-F]{6}$", message = "color must be an RGB hex like #4CAF50")
+    @Pattern(regexp = "^#[0-9a-fA-F]{6}$", message = "цвет должен быть в формате RGB-кода, например #4CAF50")
     @Column(length = 7)
     private String color;
 
